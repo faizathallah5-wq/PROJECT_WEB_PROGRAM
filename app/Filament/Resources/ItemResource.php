@@ -41,12 +41,6 @@ class ItemResource extends Resource
                     ->prefix('Rp')
                     ->label('Harga Sewa / Hari'),
 
-                Forms\Components\TextInput::make('deposit_amount')
-                    ->required()
-                    ->numeric()
-                    ->prefix('Rp')
-                    ->label('Uang Deposit (Jaminan)'),
-
                 Forms\Components\TextInput::make('stock')
                     ->required()
                     ->numeric()
@@ -81,10 +75,6 @@ class ItemResource extends Resource
                     ->money('IDR')
                     ->sortable()
                     ->label('Harga Sewa'),
-                Tables\Columns\TextColumn::make('deposit_amount')
-                    ->money('IDR')
-                    ->sortable()
-                    ->label('Deposit'),
                 Tables\Columns\TextColumn::make('stock')
                     ->numeric()
                     ->sortable()

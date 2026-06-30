@@ -165,12 +165,6 @@
                                 <span class="text-gray-400 text-xs font-normal">/hari</span>
                             </p>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <p class="text-xs text-gray-400">Deposit</p>
-                            <p class="text-gray-600 font-semibold text-xs">
-                                Rp {{ number_format($item->deposit_amount, 0, ',', '.') }}
-                            </p>
-                        </div>
                     </div>
 
                     {{-- Tombol Aksi --}}

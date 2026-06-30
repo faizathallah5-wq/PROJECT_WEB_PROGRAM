@@ -45,18 +45,6 @@ class BookingResource extends Resource
                     ->prefix('Rp')
                     ->label('Total Harga Sewa'),
 
-                Forms\Components\TextInput::make('dp_amount')
-                    ->required()
-                    ->numeric()
-                    ->prefix('Rp')
-                    ->label('Jumlah DP (50%)'),
-
-                Forms\Components\TextInput::make('deposit_amount')
-                    ->required()
-                    ->numeric()
-                    ->prefix('Rp')
-                    ->label('Uang Jaminan (Deposit)'),
-
                 Forms\Components\Select::make('status')
                     ->options([
                         'pending' => 'Pending (Menunggu Pembayaran)',
@@ -148,10 +136,6 @@ class BookingResource extends Resource
                                 ->default(0)
                                 ->required(),
                                 
-                            Forms\Components\Toggle::make('is_deposit_returned')
-                                ->label('Uang Jaminan (Deposit) Sudah Dikembalikan ke Pelanggan?')
-                                ->default(true),
-                                
                             Forms\Components\Textarea::make('condition_notes')
                                 ->label('Catatan Kondisi Barang (Opsional)')
                                 ->placeholder('Misal: Kondisi mulus, kelengkapan sesuai...'),
@@ -162,7 +146,6 @@ class BookingResource extends Resource
                                 'status' => 'completed',
                                 'return_date' => $data['return_date'],
                                 'late_fee' => $data['late_fee'],
-                                'is_deposit_returned' => $data['is_deposit_returned'],
                                 'condition_notes' => $data['condition_notes'],
                             ]);
                         })

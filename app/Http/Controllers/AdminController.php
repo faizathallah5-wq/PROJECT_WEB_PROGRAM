@@ -53,7 +53,6 @@ class AdminController extends Controller
             'category_id' => 'required|exists:categories,id',
             'description' => 'required|string',
             'rental_price_per_day' => 'required|numeric|min:0',
-            'deposit_amount' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
@@ -72,7 +71,7 @@ class AdminController extends Controller
     /**
      * Items Management - Update
      */
-    public function updateItem(Request $request, $id)
+    public function updateItem(Request $request, int $id)
     {
         $item = Item::findOrFail($id);
 
@@ -81,7 +80,6 @@ class AdminController extends Controller
             'category_id' => 'required|exists:categories,id',
             'description' => 'required|string',
             'rental_price_per_day' => 'required|numeric|min:0',
-            'deposit_amount' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
@@ -104,7 +102,7 @@ class AdminController extends Controller
     /**
      * Items Management - Delete
      */
-    public function deleteItem($id)
+    public function deleteItem(int $id)
     {
         $item = Item::findOrFail($id);
 
@@ -133,7 +131,7 @@ class AdminController extends Controller
     /**
      * Bookings Management - Update Status
      */
-    public function updateBooking(Request $request, $id)
+    public function updateBooking(Request $request, int $id)
     {
         $request->validate([
             'status' => 'required|in:pending,active,returned,completed',
@@ -161,7 +159,7 @@ class AdminController extends Controller
     /**
      * Payments Management - Update Status
      */
-    public function updatePayment(Request $request, $id)
+    public function updatePayment(Request $request, int $id)
     {
         $request->validate([
             'status' => 'required|in:pending,verified,failed',
@@ -197,7 +195,7 @@ class AdminController extends Controller
     /**
      * Returns Management - Update
      */
-    public function updateReturn(Request $request, $id)
+    public function updateReturn(Request $request, int $id)
     {
         $request->validate([
             'status' => 'required|in:pending_inspection,inspected,resolved',
@@ -218,7 +216,6 @@ class AdminController extends Controller
             $booking->update([
                 'status' => 'completed',
                 'late_fee' => $request->fine_amount ?? 0,
-                'is_deposit_returned' => true,
                 'condition_notes' => $request->admin_notes,
             ]);
 
@@ -253,7 +250,7 @@ class AdminController extends Controller
     /**
      * Categories Management - Update
      */
-    public function updateCategory(Request $request, $id)
+    public function updateCategory(Request $request, int $id)
     {
         $category = Category::findOrFail($id);
 
@@ -271,7 +268,7 @@ class AdminController extends Controller
     /**
      * Categories Management - Delete
      */
-    public function deleteCategory($id)
+    public function deleteCategory(int $id)
     {
         $category = Category::findOrFail($id);
 
@@ -333,7 +330,7 @@ class AdminController extends Controller
     /**
      * Categories Management - Update (JSON response)
      */
-    public function updateCategoryJson(Request $request, $id)
+    public function updateCategoryJson(Request $request, int $id)
     {
         try {
             $category = Category::findOrFail($id);
@@ -369,7 +366,7 @@ class AdminController extends Controller
     /**
      * Categories Management - Delete (JSON response)
      */
-    public function deleteCategoryJson($id)
+    public function deleteCategoryJson(int $id)
     {
         try {
             $category = Category::findOrFail($id);
@@ -409,7 +406,7 @@ class AdminController extends Controller
     /**
      * Approve / Setujui KTP User
      */
-    public function approveKtp($id)
+    public function approveKtp(int $id)
     {
         $user = User::findOrFail($id);
         $user->update([
@@ -422,7 +419,7 @@ class AdminController extends Controller
     /**
      * Reject / Tolak KTP User
      */
-    public function rejectKtp($id)
+    public function rejectKtp(int $id)
     {
         $user = User::findOrFail($id);
         $user->update([

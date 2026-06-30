@@ -37,14 +37,12 @@
             <thead>
                 <tr class="bg-gray-100 text-gray-700">
                     <th class="p-3 font-bold">Barang Disewa</th>
-                    <th class="p-3 font-bold text-right">Uang Jaminan</th>
                     <th class="p-3 font-bold text-right">Total Biaya Sewa</th>
                 </tr>
             </thead>
             <tbody>
                 <tr class="border-b">
                     <td class="p-3">{{ $booking->item->name }}</td>
-                    <td class="p-3 text-right">Rp {{ number_format($booking->deposit_amount, 0, ',', '.') }}</td>
                     <td class="p-3 text-right font-bold">Rp {{ number_format($booking->total_rent_price, 0, ',', '.') }}</td>
                 </tr>
             </tbody>

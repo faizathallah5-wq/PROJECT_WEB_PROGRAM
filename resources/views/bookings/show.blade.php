@@ -107,24 +107,10 @@
                     <span class="text-gray-500">Total Sewa</span>
                     <span class="font-semibold text-gray-800">Rp {{ number_format($booking->total_rent_price, 0, ',', '.') }}</span>
                 </div>
-                <div class="flex justify-between">
-                    <span class="text-gray-500">DP (30%)</span>
-                    <span class="font-semibold text-gray-800">Rp {{ number_format($booking->dp_amount, 0, ',', '.') }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-gray-500">Deposit</span>
-                    <span class="font-semibold text-gray-800">Rp {{ number_format($booking->deposit_amount, 0, ',', '.') }}</span>
-                </div>
                 <div class="border-t border-gray-100 pt-3 flex justify-between">
-                    <span class="text-gray-500">Bayar Pertama (DP + Deposit)</span>
+                    <span class="text-gray-500">Total Pembayaran</span>
                     <span class="font-bold text-blue-600 text-base">
-                        Rp {{ number_format($booking->dp_amount + $booking->deposit_amount, 0, ',', '.') }}
-                    </span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-gray-500">Pelunasan (saat ambil)</span>
-                    <span class="font-semibold text-gray-800">
-                        Rp {{ number_format($booking->total_rent_price - $booking->dp_amount, 0, ',', '.') }}
+                        Rp {{ number_format($booking->total_rent_price, 0, ',', '.') }}
                     </span>
                 </div>
             </div>
@@ -153,7 +139,7 @@
                         </div>
                         <div>
                             <p class="font-semibold text-gray-800 text-sm">
-                                {{ $payment->payment_type === 'dp_deposit' ? 'DP + Deposit' : ($payment->payment_type === 'full_payment' ? 'Pelunasan' : ucfirst($payment->payment_type)) }}
+                                {{ $payment->payment_type === 'full_payment' ? 'Pembayaran Penuh' : ($payment->payment_type === 'extra_fine' ? 'Denda Tambahan' : ucfirst(str_replace('_', ' ', $payment->payment_type))) }}
                             </p>
                             <p class="text-xs text-gray-400">{{ $payment->created_at->format('d M Y, H:i') }}</p>
                         </div>

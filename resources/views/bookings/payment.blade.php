@@ -18,11 +18,10 @@
         <div class="bg-blue-50 rounded-xl p-4 mb-6">
             <p class="text-blue-700 text-sm font-semibold mb-1">Total Pembayaran</p>
             <p class="text-blue-900 font-extrabold text-2xl">
-                Rp {{ number_format($booking->dp_amount + $booking->deposit_amount, 0, ',', '.') }}
+                Rp {{ number_format($booking->total_rent_price, 0, ',', '.') }}
             </p>
             <p class="text-blue-500 text-xs mt-1">
-                DP Rp {{ number_format($booking->dp_amount, 0, ',', '.') }} + 
-                Deposit Rp {{ number_format($booking->deposit_amount, 0, ',', '.') }}
+                Total Pembayaran Sewa
             </p>
         </div>
 

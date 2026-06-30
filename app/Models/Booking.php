@@ -8,7 +8,7 @@ class Booking extends Model
 {
     protected $fillable = [
         'user_id', 'item_id', 'start_date', 'end_date', 
-        'total_rent_price', 'dp_amount', 'deposit_amount', 
+        'total_rent_price',
         'status', 'payment_status', 'payment_method', 'transaction_id', 
         'returned_at', 'late_fee'
     ];
@@ -18,8 +18,6 @@ class Booking extends Model
         'end_date' => 'date',
         'returned_at' => 'datetime',
         'total_rent_price' => 'decimal:2',
-        'dp_amount' => 'decimal:2',
-        'deposit_amount' => 'decimal:2',
         'late_fee' => 'decimal:2',
     ];
 
@@ -52,15 +50,15 @@ class Booking extends Model
         return max(0, $checkDate->diffInDays($endDate, false));
     }
 
-    // Total kewajiban bayar (Sewa + Deposit + Denda)
+    // Total kewajiban bayar (Sewa + Denda)
     public function getTotalObligation(): float
     {
-        return (float) $this->total_rent_price + (float) $this->deposit_amount + (float) $this->late_fee;
+        return (float) $this->total_rent_price + (float) $this->late_fee;
     }
     
-    // Cek apakah DP + Deposit sudah lunas
-    public function isInitialPaymentPaid(): bool
+    // Cek apakah pembayaran sudah lunas
+    public function isPaymentPaid(): bool
     {
-        return in_array($this->payment_status, ['dp_paid', 'paid']);
+        return $this->payment_status === 'paid';
     }
 }

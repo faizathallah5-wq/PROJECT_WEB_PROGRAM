@@ -132,9 +132,6 @@
                                 <p class="text-xs text-gray-500">per hari</p>
                             </td>
                             <td class="px-6 py-4">
-                                <p class="font-medium text-gray-700">Rp {{ number_format($item->deposit_amount, 0, ',', '.') }}</p>
-                            </td>
-                            <td class="px-6 py-4">
                                 @if($item->stock > 0)
                                     <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-green-100 text-green-700 border border-green-200">
                                         <i class="fas fa-circle text-[6px]"></i>
@@ -258,13 +255,6 @@
                     <input type="number" name="rental_price_per_day" required min="0" placeholder="100000"
                         class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
                 </div>
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        <i class="fas fa-shield-alt text-blue-500 mr-1"></i> Deposit (Rp)
-                    </label>
-                    <input type="number" name="deposit_amount" required min="0" placeholder="500000"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
-                </div>
             </div>
 
             <div>
@@ -355,13 +345,6 @@
                         <i class="fas fa-money-bill-wave text-amber-500 mr-1"></i> Harga Sewa/Hari (Rp)
                     </label>
                     <input type="number" name="rental_price_per_day" id="edit_price" required min="0"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 transition">
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        <i class="fas fa-shield-alt text-amber-500 mr-1"></i> Deposit (Rp)
-                    </label>
-                    <input type="number" name="deposit_amount" id="edit_deposit" required min="0"
                         class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 transition">
                 </div>
             </div>
@@ -798,7 +781,6 @@ function editItem(item) {
     document.getElementById('edit_stock').value = item.stock;
     document.getElementById('edit_description').value = item.description;
     document.getElementById('edit_price').value = item.rental_price_per_day;
-    document.getElementById('edit_deposit').value = item.deposit_amount;
     
     const container = document.getElementById('edit_current_image_container');
     const preview = document.getElementById('edit_image_preview');

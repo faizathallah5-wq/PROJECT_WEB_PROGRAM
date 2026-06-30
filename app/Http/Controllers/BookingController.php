@@ -12,14 +12,15 @@ use Carbon\Carbon;
 
 class BookingController extends Controller
 {
-    protected $midtransService;
+    protected MidtransService $midtransService;
+
 
     public function __construct(MidtransService $midtransService)
     {
         $this->midtransService = $midtransService;
     }
 
-    public function show($id)
+    public function show(int $id)
     {
         $booking = Booking::with('item')->where('id', $id)
             ->where('user_id', Auth::id())
@@ -41,10 +42,6 @@ class BookingController extends Controller
         $days  = max(1, $start->diffInDays($end));
 
         $totalPrice = $item->rental_price_per_day * $days;
-        
-        // ✅ DIPERBAIKI: Hitung DP 30% dan Deposit dengan BENAR
-        $dpAmount = $totalPrice * 0.30; 
-        $depositAmount = $item->deposit_amount ?? 0;
 
         $booking = Booking::create([
             'user_id'          => Auth::id(),
@@ -52,8 +49,6 @@ class BookingController extends Controller
             'start_date'       => $request->start_date,
             'end_date'         => $request->end_date,
             'total_rent_price' => $totalPrice,
-            'dp_amount'        => $dpAmount,        // ✅ DIPERBAIKI
-            'deposit_amount'   => $depositAmount,   // ✅ DIPERBAIKI (sebelumnya tidak ada!)
             'status'           => 'pending',
             'payment_status'   => 'unpaid',
         ]);
@@ -62,11 +57,11 @@ class BookingController extends Controller
             ->with('success', 'Booking berhasil dibuat! Silakan lakukan pembayaran.');
     }
 
-    public function pay($id)
+    public function pay(int $id)
     {
         $booking = Booking::with(['item', 'user'])->findOrFail($id);
 
-        if ($booking->user_id !== Auth::id()) abort(403, 'Unauthorized.');
+        if ($booking->user_id !== Auth::id()) abort(403, 'Akses ditolak.');
         if (!in_array($booking->payment_status, ['unpaid', 'pending'])) {
             return redirect()->route('booking.show', $id)->with('error', 'Pembayaran sudah diproses.');
         }
@@ -134,66 +129,76 @@ class BookingController extends Controller
         }
     }
 
-    /**
-     * ✅ METHOD BARU: Cek Status Manual untuk Localhost
-     */
-    public function checkPaymentStatus($id)
-    {
-        $booking = Booking::with('item')->where('id', $id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
+    public function checkPaymentStatus(int $id)
+{
+    $booking = Booking::with('item')->where('id', $id)
+        ->where('user_id', Auth::id())
+        ->firstOrFail();
 
-        if ($booking->payment_status == 'settlement') {
-            return redirect()->route('booking.show', $id)
-                ->with('info', 'Pembayaran sudah lunas.');
-        }
-
-        \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
-        \Midtrans\Config::$isProduction = false;
-
-        try {
-            $orderId = 'BOOKING-' . $booking->id;
-            $status = \Midtrans\Transaction::status($orderId);
-
-            Log::info('Midtrans Status Check:', ['order_id' => $orderId, 'status' => $status->transaction_status]);
-
-            if (in_array($status->transaction_status, ['settlement', 'capture'])) {
-                $booking->update([
-                    'status' => 'paid',
-                    'payment_status' => 'settlement',
-                    'payment_method' => $status->payment_type ?? null,
-                    'transaction_id' => $status->transaction_id ?? null,
-                ]);
-
-                Payment::updateOrCreate(
-                    ['booking_id' => $booking->id, 'midtrans_transaction_id' => $status->transaction_id],
-                    [
-                        'amount' => $status->gross_amount,
-                        'payment_type' => $status->payment_type ?? 'midtrans',
-                        'status' => 'verified',
-                    ]
-                );
-
-                return redirect()->route('booking.show', $id)
-                    ->with('success', '✅ Status berhasil diperbarui!');
-            }
-
-            return redirect()->route('booking.show', $id)
-                ->with('info', 'Status Midtrans: ' . $status->transaction_status);
-
-        } catch (\Exception $e) {
-            Log::error('Check Payment Error: ' . $e->getMessage());
-            return redirect()->route('booking.show', $id)
-                ->with('error', '❌ Gagal cek: ' . $e->getMessage());
-        }
+    if ($booking->payment_status == 'settlement') {
+        return redirect()->route('booking.show', $id)
+            ->with('info', 'Pembayaran sudah lunas.');
     }
 
-    public function returnItem(Request $request, $id)
+    \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
+    \Midtrans\Config::$isProduction = false;
+
+    try {
+        $orderId = 'BOOKING-' . $booking->id;
+        $status = \Midtrans\Transaction::status($orderId);
+
+        // Cast ke object jika bertipe array
+        if (is_array($status)) {
+            $status = (object) $status;
+        }
+
+        $transactionStatus = $status->transaction_status ?? null;
+
+        Log::info('Midtrans Status Check:', [
+            'order_id' => $orderId,
+            'status'   => $transactionStatus,
+        ]);
+
+        if (in_array($transactionStatus, ['settlement', 'capture'])) {
+            $booking->update([
+                'status'         => 'paid',
+                'payment_status' => 'settlement',
+                'payment_method' => $status->payment_type ?? null,
+                'transaction_id' => $status->transaction_id ?? null,
+            ]);
+
+            Payment::updateOrCreate(
+                [
+                    'booking_id'               => $booking->id,
+                    'midtrans_transaction_id'  => $status->transaction_id ?? null,
+                ],
+                [
+                    'amount'       => $status->gross_amount ?? 0,
+                    'payment_type' => $status->payment_type ?? 'midtrans',
+                    'status'       => 'verified',
+                ]
+            );
+
+            return redirect()->route('booking.show', $id)
+                ->with('success', '✅ Status berhasil diperbarui!');
+        }
+
+        return redirect()->route('booking.show', $id)
+            ->with('info', 'Status Midtrans: ' . $transactionStatus);
+
+    } catch (\Exception $e) {
+        Log::error('Check Payment Error: ' . $e->getMessage());
+        return redirect()->route('booking.show', $id)
+            ->with('error', '❌ Gagal cek: ' . $e->getMessage());
+    }
+}
+
+    public function returnItem(Request $request, int $id)
     {
         $booking = Booking::findOrFail($id);
 
         if (Auth::id() !== $booking->user_id && Auth::user()->role !== 'admin') {
-            abort(403, 'Unauthorized.');
+            abort(403, 'Akses ditolak.');
         }
 
         $booking->status = 'returned';

@@ -19,22 +19,22 @@
                 
                 <div class="flex items-center space-x-6">
                     @if(auth()->check() && auth()->user()->role === 'admin')
-                        <a href="{{ route('admin.items') }}">Catalog</a>
+                        <a href="{{ route('admin.items') }}">Katalog</a>
                     @else
-                        <a href="{{ route('catalog') }}">Catalog</a>
+                        <a href="{{ route('catalog') }}">Katalog</a>
                     @endif
                     @auth
-                        <a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-blue-600 font-medium">Dashboard</a>
+                        <a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-blue-600 font-medium">Dasbor</a>
                         @if(auth()->user()->role === 'admin')
                            
                        @endif
                         <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
-                            <button type="submit" class="text-gray-700 hover:text-red-600 font-medium">Logout ({{ auth()->user()->name }})</button>
+                            <button type="submit" class="text-gray-700 hover:text-red-600 font-medium">Keluar ({{ auth()->user()->name }})</button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="text-gray-700 hover:text-blue-600 font-medium">Login</a>
-                        <a href="{{ route('register') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Register</a>
+                        <a href="{{ route('login') }}" class="text-gray-700 hover:text-blue-600 font-medium">Masuk</a>
+                        <a href="{{ route('register') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Daftar</a>
                     @endauth
                 </div>
             </div>
@@ -70,7 +70,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t mt-12">
         <div class="max-w-7xl mx-auto px-4 py-6 text-center text-gray-500 text-sm">
-            &copy; {{ date('Y') }} Rental.ly. All rights reserved.
+            &copy; {{ date('Y') }} Rental.ly. Semua hak dilindungi.
         </div>
     </footer>
 

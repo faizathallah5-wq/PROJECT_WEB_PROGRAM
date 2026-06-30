@@ -17,7 +17,7 @@ class PaymentController extends Controller
             abort(403, 'Akses tidak diizinkan atau pembayaran sudah diproses.');
         }
 
-        $totalBill = $booking->dp_amount + $booking->deposit_amount;
+        $totalBill = $booking->total_rent_price;
         return view('payments.manual-form', compact('booking', 'totalBill'));
     }
 
@@ -40,8 +40,8 @@ class PaymentController extends Controller
         // Rekam ke tabel payments dengan status pending (menunggu verifikasi admin)
         Payment::create([
             'booking_id' => $booking->id,
-            'amount' => $booking->dp_amount + $booking->deposit_amount,
-            'payment_type' => 'dp_deposit',
+            'amount' => $booking->total_rent_price,
+            'payment_type' => 'full_payment',
             'payment_proof' => $imagePath,
             'status' => 'pending', 
         ]);

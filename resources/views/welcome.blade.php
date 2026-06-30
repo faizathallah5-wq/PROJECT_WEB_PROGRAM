@@ -14,8 +14,8 @@
             @auth
                 <a href="{{ url('/dashboard') }}" class="text-gray-600 hover:text-blue-600 font-semibold">Dashboard Saya</a>
             @else
-                <a href="{{ route('login') }}" class="text-gray-600 hover:text-blue-600 font-semibold mr-4">Log in</a>
-                <a href="{{ route('register') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg transition">Register</a>
+                <a href="{{ route('login') }}" class="text-gray-600 hover:text-blue-600 font-semibold mr-4">Masuk</a>
+                <a href="{{ route('register') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg transition">Daftar</a>
             @endauth
         </div>
     </nav>

@@ -18,8 +18,6 @@ return new class extends Migration
         $table->date('start_date');
         $table->date('end_date');
         $table->decimal('total_rent_price', 10, 2);
-        $table->decimal('dp_amount', 10, 2);
-        $table->decimal('deposit_amount', 10, 2);
         // Status pesanan: pending bayar, disewa, dikembalikan, selesai
         $table->enum('status', ['pending', 'active', 'returned', 'completed'])->default('pending');
         $table->timestamps();

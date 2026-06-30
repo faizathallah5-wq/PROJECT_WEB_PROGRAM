@@ -112,13 +112,6 @@
                             <span class="text-sm text-gray-400 font-normal">/hari</span>
                         </p>
                     </div>
-                    <div class="bg-white rounded-lg p-4 shadow-sm">
-                        <p class="text-xs text-gray-400 font-medium mb-1 uppercase tracking-wide">Deposit</p>
-                        <p class="text-3xl font-extrabold text-gray-800">
-                            Rp {{ number_format($item->deposit_amount, 0, ',', '.') }}
-                        </p>
-                        <p class="text-xs text-gray-400 mt-1"><i class="fas fa-info-circle mr-1"></i>dikembalikan setelah sewa</p>
-                    </div>
                 </div>
             </div>
 

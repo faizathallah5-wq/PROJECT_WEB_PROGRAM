@@ -11,15 +11,14 @@ return new class extends Migration
         Schema::table('bookings', function (Blueprint $table) {
             $table->date('return_date')->nullable()->after('end_date');
             $table->integer('late_fee')->default(0)->after('return_date');
-            $table->boolean('is_deposit_returned')->default(false)->after('late_fee');
-            $table->text('condition_notes')->nullable()->after('is_deposit_returned');
+            $table->text('condition_notes')->nullable()->after('late_fee');
         });
     }
 
     public function down(): void
     {
         Schema::table('bookings', function (Blueprint $table) {
-            $table->dropColumn(['return_date', 'late_fee', 'is_deposit_returned', 'condition_notes']);
+            $table->dropColumn(['return_date', 'late_fee', 'condition_notes']);
         });
     }
 };

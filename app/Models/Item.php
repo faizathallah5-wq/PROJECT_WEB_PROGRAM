@@ -3,32 +3,33 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Item extends Model
 {
     protected $fillable = [
         'name',
-        'category_id',  // Ganti dari 'category' jadi 'category_id'
+        'category_id',
         'description',
         'rental_price_per_day',
-        'deposit_amount',
         'image',
         'stock',
     ];
 
     protected $casts = [
         'rental_price_per_day' => 'decimal:2',
-        'deposit_amount' => 'decimal:2',
     ];
 
     // Relasi ke bookings
-    public function bookings()
+    public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
     }
 
     // Relasi ke category
-    public function category()
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
@@ -40,7 +41,7 @@ class Item extends Model
     }
 
     // Scope untuk filter kategori
-    public function scopeCategory($query, $categoryId)
+    public function scopeCategory(Builder $query, ?int $categoryId): Builder
     {
         if ($categoryId) {
             return $query->where('category_id', $categoryId);
@@ -49,7 +50,7 @@ class Item extends Model
     }
 
     // Scope untuk search
-    public function scopeSearch($query, $search)
+    public function scopeSearch(Builder $query, ?string $search): Builder
     {
         if ($search) {
             return $query->where('name', 'like', '%' . $search . '%');

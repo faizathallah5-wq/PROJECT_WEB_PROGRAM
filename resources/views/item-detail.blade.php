@@ -51,7 +51,6 @@
                             </span>
                         </td>
                         <td class="px-6 py-4 font-medium">Rp {{ number_format($item->rental_price_per_day, 0, ',', '.') }}</td>
-                        <td class="px-6 py-4">Rp {{ number_format($item->deposit_amount, 0, ',', '.') }}</td>
                         <td class="px-6 py-4">
                             <span class="{{ $item->stock > 0 ? 'text-green-600' : 'text-red-600' }} font-medium">
                                 {{ $item->stock }} unit
@@ -123,10 +122,6 @@
                     <label class="block text-sm font-medium text-gray-700 mb-1">Harga Sewa per Hari (Rp)</label>
                     <input type="number" name="rental_price_per_day" required min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Deposit (Rp)</label>
-                    <input type="number" name="deposit_amount" required min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-                </div>
             </div>
 
             <div>
@@ -191,10 +186,6 @@
                     <label class="block text-sm font-medium text-gray-700 mb-1">Harga Sewa per Hari (Rp)</label>
                     <input type="number" name="rental_price_per_day" id="edit_price" required min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Deposit (Rp)</label>
-                    <input type="number" name="deposit_amount" id="edit_deposit" required min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-                </div>
             </div>
 
             <div>
@@ -227,7 +218,6 @@ function editItem(item) {
     document.getElementById('edit_stock').value = item.stock;
     document.getElementById('edit_description').value = item.description;
     document.getElementById('edit_price').value = item.rental_price_per_day;
-    document.getElementById('edit_deposit').value = item.deposit_amount;
     
     // Show current image
     const currentImageDiv = document.getElementById('current_image');
